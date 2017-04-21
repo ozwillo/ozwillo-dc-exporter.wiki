@@ -2,7 +2,9 @@
 
 After the deployment and before starting the application, run this mongo command :
 
-`db.getCollection('dcModelMapping').update({}, {$set: {"isDeleted": false}}, false, true)`
+```
+db.getCollection('dcModelMapping').update({}, {$set: {"isDeleted": false}}, false, true)
+```
 
 
 # Version 0.10.0
