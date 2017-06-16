@@ -18,7 +18,8 @@ db.getCollection('dcModelMapping').find({ckanResourceId: {$exists: true}}).forEa
 });
 ```
 
-#Version 0.11.0
+# Version 0.11.0
+
 After the deployement and before starting the application, run this mongo command :
 
 ```
