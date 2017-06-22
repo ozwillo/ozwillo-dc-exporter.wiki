@@ -29,12 +29,11 @@ var newAuditLogsTrue = auditLogs.update({ succeeded: true }, { $set: { status: "
 var newAuditLogsFalse = auditLogs.update({ succeeded: false }, { $set: { status: "FAILED" } }, { multi: true });
 var newAuditLogs = auditLogs.update({}, { $unset: { succeeded: "" } }, { multi: true });
 ```
-If you want to rollback migration
-
+Do some checks, if you want to rollback migration run:
 ```
 db.getCollection('synchronizerAuditLogTemp').renameCollection("synchronizerAuditLog");
 ```
-And delete the temporary Collection when you are ensure migration is successful
+If everything is fine, delete the temporary Collection when you are ensure migration is successful
 
 ```
 db.getCollection('synchronizerAuditLogTemp').drop();
