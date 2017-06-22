@@ -25,9 +25,9 @@ After the deployement and before starting the application, run this mongo comman
 ```
 var auditLogs = db.getCollection('synchronizerAuditLog');
 auditLogs.copyTo('synchronizerAuditLogTemp');
-var newAuditLogsTrue = auditLogs.update({ succeeded: true }, { $set: { status: "SUCCEEDED" } }, { multi: true });
-var newAuditLogsFalse = auditLogs.update({ succeeded: false }, { $set: { status: "FAILED" } }, { multi: true });
-var newAuditLogs = auditLogs.update({}, { $unset: { succeeded: "" } }, { multi: true });
+auditLogs.update({ succeeded: true }, { $set: { status: "SUCCEEDED" } }, { multi: true });
+auditLogs.update({ succeeded: false }, { $set: { status: "FAILED" } }, { multi: true });
+auditLogs.update({}, { $unset: { succeeded: "" } }, { multi: true });
 ```
 Do some checks, if you want to rollback migration run:
 ```
