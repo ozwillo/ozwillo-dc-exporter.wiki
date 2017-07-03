@@ -1,4 +1,4 @@
-Dc exporter use somes external API for different features : 
+Dc exporter use somes external APIs for different features : 
 
 |  feature |API   |API Docs   |
 |---|---|---|
